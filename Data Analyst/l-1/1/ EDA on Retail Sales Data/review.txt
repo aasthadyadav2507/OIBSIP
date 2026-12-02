@@ -1,0 +1,49 @@
+Retail Sales EDA: Project Plan
+A step-by-step plan for completing Task 1, Exploratory Data Analysis on Retail Sales Data, using Python, pandas, matplotlib, seaborn and Jupyter Notebook.
+1. Get a dataset
+Search Kaggle for "retail sales dataset" or "superstore sales". Pick one that has these columns, since the checklist needs all of them:
+• Order date
+• Customer age
+• Gender
+• Product name
+• Product category
+• Quantity
+• Sales or revenue
+The "Retail Sales Dataset" (Customer ID, Gender, Age, Product Category, Quantity, Price, Total Amount) fits well. If your chosen dataset lacks age or gender, pick a different one rather than working around it.
+2. Build the notebook in this order
+Setup and inspection
+• Import pandas, matplotlib, seaborn.
+• Use df.shape, df.info(), df.isnull().sum(), df.head().
+• Convert the date column with pd.to_datetime.
+Descriptive statistics
+• df.describe() plus df.mode() and df.median(numeric_only=True).
+• Write a markdown cell noting skew, spread, or outliers.
+Time series
+• Monthly: df.resample('M', on='Date')['Sales'].sum(), plotted as a line chart.
+• Quarterly: same with 'Q'.
+• Observe seasonality, peaks, and dips.
+Customer demographics
+• Create age groups with pd.cut (for example 18-25, 26-35, 36-45, 46-55, 55+).
+• Plot age group counts and a gender breakdown (countplot or pie).
+• Optionally compare spend by gender and age group.
+Product analysis
+• Top 10 products by quantity or sales using groupby and nlargest(10).
+• Bar chart of revenue by category.
+Correlation heatmap
+• sns.heatmap(df.corr(numeric_only=True), annot=True).
+• Explain which variables are related and which are not.
+One extra visualisation (non-obvious insight)
+Some ideas:
+• Category sales by gender or age group (heatmap or grouped bar)
+• Day-of-week or month vs sales heatmap
+• Average order value by age group
+• Boxplot of spend per category to show outliers
+Conclusion
+Write at least 3 recommendations, each tied to a specific finding. For example: "Category X drives 40% of revenue but peaks only in Q4, so increase stock and promotions ahead of Q4."
+3. Rules to follow throughout
+• Add a markdown cell with observations after every chart.
+• Label axes and titles on every plot.
+• Keep the notebook clean: run all cells top to bottom before submitting.
+4. Deliverables
+• One .ipynb file with all checklist items completed.
+• Optionally upload it to GitHub with a short README.
