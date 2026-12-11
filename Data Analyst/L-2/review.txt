@@ -1,0 +1,33 @@
+Project Plan Review: House Price Prediction with Linear Regression
+
+Rating: 7.5/10 (review of the plan only, not of any code or results)
+
+Strengths
+Covers the full workflow, from data exploration to model interpretation.
+Asks for reasoning behind feature selection.
+Checks the model with both metrics and plots.
+Includes a Ridge/Lasso comparison.
+Recommended improvements
+Area	Issue	Recommendation
+Data leakage	Preprocessing is listed before the train/test split	Split first, then fit preprocessing on training data only using a Pipeline
+Target	House prices are often skewed	Check the distribution and try log(price) if needed
+Baseline	No reference point	Compare against predicting the mean price
+Validation	A single split can mislead	Add 5-fold cross-validation
+Metrics	MSE is hard to interpret	Also report MAE
+Coefficients	Raw values depend on units	Scale numeric features and check for correlated features
+Location	May contain rare or unseen categories	Group rare values and use handle_unknown="ignore"
+Ridge/Lasso	Sensitive to feature scale	Scale features and tune alpha
+Completeness	No dataset or conclusion specified	Name the data source and summarise findings and limitations
+Revised plan
+[ ] Load the dataset and run basic checks (types, nulls, duplicates)
+[ ] Split into train and test sets (80/20)
+[ ] Explore the training data (distributions, outliers, correlations)
+[ ] Explain feature selection in a markdown cell
+[ ] Build a pipeline for imputation, scaling and One-Hot Encoding
+[ ] Evaluate a baseline and Linear Regression with 5-fold cross-validation
+[ ] Compare with Ridge and Lasso (bonus)
+[ ] Choose the model using cross-validation results
+[ ] Evaluate on the test set (MAE, MSE, RMSE, R²)
+[ ] Plot actual vs. predicted prices and residuals
+[ ] Analyse coefficients
+[ ] Write conclusions, limitations and next steps
